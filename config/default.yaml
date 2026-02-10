@@ -1,0 +1,45 @@
+# Default backtest configuration
+#
+# This file documents the available parameters for the BacktestNode workflow.
+# Actual configuration is built programmatically via src/backtest/config_builder.py,
+# but this YAML serves as a reference and can be extended for file-based config loading.
+
+venue:
+  name: "BINANCE"
+  oms_type: "NETTING"        # HEDGING or NETTING
+  account_type: "MARGIN"     # CASH or MARGIN
+  base_currency: "USDT"
+  starting_balances:
+    - "1_000_000 USDT"
+
+data:
+  catalog_path: "./data_catalog"
+  data_cls: "nautilus_trader.model.data:TradeTick"
+  instrument_id: "ETHUSDT-PERP.BINANCE"
+  # start_time: "2024-01-01"   # Optional: ISO 8601
+  # end_time: "2024-01-31"     # Optional: ISO 8601
+
+strategy:
+  strategy_path: "src.strategies.ema_cross:EMACross"
+  config_path: "src.strategies.ema_cross:EMACrossConfig"
+  params:
+    instrument_id: "ETHUSDT-PERP.BINANCE"
+    bar_type: "ETHUSDT-PERP.BINANCE-1-MINUTE-LAST-EXTERNAL"
+    trade_size: "0.1"
+    fast_ema_period: 10
+    slow_ema_period: 20
+    close_positions_on_stop: true
+
+engine:
+  trader_id: "BACKTESTER-001"
+  log_level: "INFO"
+  run_analysis: true
+
+# Sample data generation (for demo mode)
+sample_data:
+  start: "2024-01-01"
+  end: "2024-01-31"
+  freq: "1min"
+  base_price: 2300.0
+  volatility: 0.001
+  seed: 42
